@@ -1,0 +1,12 @@
+function name(){
+    
+}
+name()
+const a=parseInt(prompt("enter a value"))
+const b=parseInt(prompt("enter b value"))
+const c=parseInt(prompt("enter c value"))
+function add(){
+    const output=a+b+c
+    console.log(output)
+}
+add()

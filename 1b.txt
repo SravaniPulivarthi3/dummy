@@ -1,0 +1,5 @@
+//for each
+const arr=[12,26,37,18]
+arr.forEach(function(value){
+    console.log(value)
+})

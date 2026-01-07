@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="joinForm">
+      <label for="name"> Name(must fill!):</label>
+      <input type="text" id="nameInput" required minlength="3"><br><br>
+      <label for="email">Email(must look like email!):</label>
+      <input type="email" id="emailInput" required><br><br>
+      <label for="age">Age(must be number!):</label>
+      <input type="number" id="ageInput" min="13" max="120" required><br><br>
+      <label for="password">Password</label>
+      <input type="password" id="password"name="password" required minlength="6"><br>     <button type="submit">Join!</button>
+      <div class="output"></div>
+</form>
+<script>
+    const form=document.getElementById("joinForm");
+    form.addEventListener('submit',(event)=>{
+        event.preventDefault();
+        const name=form.name.value;
+        const email=form.email.value;
+        const age=form.age.value;
+        document.querySelector('.output').innerHTML=`<h3>Name:${name}<br>Email:${email}<br>Age:${age}</h3>`;
+    });
+    const passwordInput=document.getElementById('Password');
+    const PasswordHint=document.getElementById('passwordHint');
+    passwordInput.addEventListener('input',()=>{
+        const password=passwordInput.value;
+        if(password.length<8){
+            PasswordHint.textContent='Too short!(Need 8+letters)';
+            PasswordHint.style.color='red';
+        }else if(!/[A-Z]/.test(password)){
+            PasswordHint.textContent='Add a CAPITAL letter!';
+            PasswordHint.style.color='red';
+        }
+        else if(!/[a-z]/.test(password)){
+            PasswordHint.textContent='Add a small letter';
+            PasswordHint.style.color='red';
+        }
+        else if(!/[0-9]/.test(password)){
+            PasswordHint.textContent='Password must contain atleast one number.';
+            PasswordHint.style.color='red';
+        }
+        else{
+            PasswordHint.textContent='Strong password!';
+            PasswordHint.style.color='green';
+        }
+    });
+</script>
+</body>
+</html>
